@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RoN Remake: a devlog by Mason Foust about building a real-time strategy game inspired by Rise of Nations.">
+    <title>RoN Remake | A Devlog by Mason Foust</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top bar, styled like the game's resource bar -->
+    <header class="topbar">
+        <a href="#top" class="brand">
+            <span class="brand-gem" aria-hidden="true"></span>
+            RoN Remake
+        </a>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#devlog">Devlog</a></li>
+                <li><a href="#growth">Town</a></li>
+                <li><a href="#buildings">Buildings</a></li>
+                <li><a href="#army">Army</a></li>
+                <li><a href="#contact" class="nav-cta">Message me</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="top">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-inner">
+                <p class="tag">Devlog &middot; Mason Foust</p>
+                <h1>RoN Remake</h1>
+                <p class="hero-lead">I'm building a real-time strategy game from scratch, inspired by <em>Rise of Nations</em>. This is where I show how it's going.</p>
+                <div class="hero-buttons">
+                    <a href="#growth" class="btn btn-primary">Watch a town grow</a>
+                    <a href="https://en.wikipedia.org/wiki/Rise_of_Nations" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">The original game &#8599;</a>
+                </div>
+            </div>
+
+            <!-- Stats panel, styled like the in-game HUD -->
+            <dl class="hud">
+                <div><dt>Commits</dt><dd>73</dd></div>
+                <div><dt>Lines of C#</dt><dd>15k</dd></div>
+                <div><dt>Tests passing</dt><dd>194</dd></div>
+                <div><dt>Units on screen</dt><dd>1,000+</dd></div>
+            </dl>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section split">
+            <figure class="split-image">
+                <img src="images/sanctum-hero.jpg" alt="3D model of the Sanctum, a dark stone sanctuary with a slate roof, climbing ivy, and a glowing green crystal" width="1200" height="1200">
+            </figure>
+            <div class="split-text">
+                <h2>What I'm making</h2>
+                <p>
+                    My hobby is game development. Right now that means one big project: a real-time
+                    strategy game in the style of <em>Rise of Nations</em>. You start with one building and a few workers,
+                    grow a town through three ages, train an army, and try to take down the other player.
+                </p>
+                <p>
+                    The part I care about most is <strong>territory</strong>. Your buildings push out borders, and enemy
+                    units slowly lose health while they're standing on your land. That one rule changes how every
+                    fight plays out.
+                </p>
+                <h3>Why I like it</h3>
+                <ul class="why-list">
+                    <li><strong>It's mine.</strong> Every unit walking around on that map exists because I made it.</li>
+                    <li><strong>Hard problems.</strong> Two computers have to run the exact same game, every frame, or it falls apart online.</li>
+                    <li><strong>Lots of skills.</strong> Some days I'm coding, some days I'm in Blender, some days I'm deciding how strong an archer should be.</li>
+                </ul>
+                <p class="tools"><span>Unity 6</span><span>C#</span><span>Blender</span><span>Git</span></p>
+            </div>
+        </section>
+
+        <!-- Process as a "tech tree" -->
+        <section id="process" class="section band">
+            <div class="section-inner">
+                <h2>How I build it</h2>
+                <p class="lead">Trying to build a whole RTS at once is how these projects die. So I go one piece at a time and prove each piece works before moving on.</p>
+                <ol class="tree">
+                    <li>
+                        <h3>Plan</h3>
+                        <p>A design doc with the vision, what to build first, and rules the code has to follow.</p>
+                    </li>
+                    <li>
+                        <h3>Rules first</h3>
+                        <p>Gathering, building, combat, and borders all run with no graphics, so they're fast to test.</p>
+                    </li>
+                    <li>
+                        <h3>Test it</h3>
+                        <p>194 tests on Mac and Linux. If the two disagree on a single number, the build fails.</p>
+                    </li>
+                    <li>
+                        <h3>Show it</h3>
+                        <p>Unity draws the world on top: camera, selection, health bars, fog of war, minimap.</p>
+                    </li>
+                    <li>
+                        <h3>Make it pretty</h3>
+                        <p>Gray boxes, then code-made materials, then scanned textures, then real Blender models.</p>
+                    </li>
+                    <li>
+                        <h3>Play &amp; fix</h3>
+                        <p>Play it, find what feels off, fix it, and write down what I learned.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Devlog timeline -->
+        <section id="devlog" class="section">
+            <h2>Devlog</h2>
+            <p class="lead">Highlights from the commit history. The code next to each entry is the real commit ID.</p>
+            <ol class="log">
+                <li>
+                    <div class="log-meta"><time datetime="2026-07-02">Jul 2</time><code>bfc0bc0</code></div>
+                    <div class="log-body">
+                        <h3>Day one</h3>
+                        <p>Wrote the design brief and built the foundation: math that comes out exactly the same on every computer. Online play depends on it.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="log-meta"><time datetime="2026-07-03">Jul 3</time><code>e5030d7</code></div>
+                    <div class="log-body">
+                        <h3>Borders and attrition</h3>
+                        <p>Got the signature mechanic working, along with the economy, ages, combat, fog of war, and pathfinding for 1,000 units. No graphics yet, just numbers.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="log-meta"><time datetime="2026-07-03">Jul 3</time><code>bbaff2c</code></div>
+                    <div class="log-body">
+                        <h3>Two computers, one game</h3>
+                        <p>Online networking. Both players send only their commands, and the game checks that both sides still match.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="log-meta"><time datetime="2026-09-06">Sep 6</time><code>f974f0a</code></div>
+                    <div class="log-body">
+                        <h3>Going fantasy</h3>
+                        <p>Switched from a historical theme to a fantasy one. Villagers became Acolytes and archers became Longbowmen. Also added a minimap and a computer opponent.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="log-meta"><time datetime="2026-09-07">Sep 7</time><code>a3d2dd2</code></div>
+                    <div class="log-body">
+                        <h3>The mystery dark circle</h3>
+                        <p>A dark circle kept following my camera around. I added switches to turn off each layer one at a time until I found it: the ground was casting a shadow on itself.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="log-meta"><time datetime="2026-09-08">Sep 8</time><code>01b8430</code></div>
+                    <div class="log-body">
+                        <h3>A real Sanctum</h3>
+                        <p>Built the detailed Sanctum in Blender with ivy, banners, and a glowing relic, plus simpler versions for when the camera is far away.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="log-meta"><time datetime="2026-10-11">Oct 11</time><code>new</code></div>
+                    <div class="log-body">
+                        <h3>Soldiers in the wrong building</h3>
+                        <p>While making this page I noticed soldiers were set to train at the Timberworks. When I switched to fantasy, the building list got renumbered and the unit data never caught up. They train at the War College now, and all 194 tests still pass.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Town growth: CSS-only tabs using radio buttons -->
+        <section id="growth" class="section band">
+            <div class="section-inner">
+                <h2>Watch a town grow</h2>
+                <p class="lead">Every match starts with one Sanctum. Pick a stage to see how a town fills in as the game goes on.</p>
+
+                <div class="growth">
+                    <input type="radio" name="stage" id="stage1" checked>
+                    <label for="stage1"><span>I</span> Founding</label>
+                    <input type="radio" name="stage" id="stage2">
+                    <label for="stage2"><span>II</span> Settling in</label>
+                    <input type="radio" name="stage" id="stage3">
+                    <label for="stage3"><span>III</span> Rising power</label>
+
+                    <div class="growth-panels">
+                        <figure class="panel panel-1">
+                            <img src="images/town-1.jpg" alt="A lone Sanctum with two Acolyte workers on an empty field" width="1400" height="900">
+                            <figcaption><strong>Age of Embers.</strong> A Sanctum, a couple of Acolytes, and a lot of empty land.</figcaption>
+                        </figure>
+                        <figure class="panel panel-2">
+                            <img src="images/town-2.jpg" alt="The Sanctum now surrounded by two Dwellings, a Farm, and a Timberworks" width="1400" height="900">
+                            <figcaption><strong>Getting the economy going.</strong> Dwellings for more population, a Farm for food, and a Timberworks by the forest for wood.</figcaption>
+                        </figure>
+                        <figure class="panel panel-3">
+                            <img src="images/town-3.jpg" alt="A full town with a War College, Arcanum, Mage Tower, more Dwellings, and a group of soldiers" width="1400" height="900">
+                            <figcaption><strong>Age of Runes.</strong> The Arcanum researches the next age, the War College and Mage Tower turn out an army, and the borders keep pushing out.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buildings as an RTS command card -->
+        <section id="buildings" class="section">
+            <h2>Buildings</h2>
+            <p class="lead">Like a command card in the game. Hover over a building (or tab to it) to see its tooltip.</p>
+            <ul class="command-card">
+                <li class="cmd" tabindex="0">
+                    <img src="images/sanctum-unity.jpg" alt="The Sanctum" width="1000" height="1000">
+                    <span class="cmd-name">Sanctum</span>
+                    <div class="tooltip">
+                        <h3>Sanctum</h3>
+                        <p class="cost">You start with it</p>
+                        <p>Your capital. Trains Acolytes and has the biggest border.</p>
+                        <p class="stats">HP 500 &middot; Border 6 &middot; Pop +8</p>
+                    </div>
+                </li>
+                <li class="cmd" tabindex="0">
+                    <img src="images/b-dwelling.jpg" alt="The Dwelling" width="700" height="700">
+                    <span class="cmd-name">Dwelling</span>
+                    <div class="tooltip">
+                        <h3>Dwelling</h3>
+                        <p class="cost"><span class="timber">20 timber</span></p>
+                        <p>Small homes that raise your population limit.</p>
+                        <p class="stats">HP 100 &middot; Pop +5</p>
+                    </div>
+                </li>
+                <li class="cmd" tabindex="0">
+                    <img src="images/b-farm.jpg" alt="The Farm" width="700" height="700">
+                    <span class="cmd-name">Farm</span>
+                    <div class="tooltip">
+                        <h3>Farm</h3>
+                        <p class="cost"><span class="timber">25 timber</span></p>
+                        <p>Makes food forever. Units can walk right through it.</p>
+                        <p class="stats">HP 120 &middot; 3 workers</p>
+                    </div>
+                </li>
+                <li class="cmd" tabindex="0">
+                    <img src="images/b-timberworks.jpg" alt="The Timberworks" width="700" height="700">
+                    <span class="cmd-name">Timberworks</span>
+                    <div class="tooltip">
+                        <h3>Timberworks</h3>
+                        <p class="cost"><span class="timber">30 timber</span></p>
+                        <p>Has to go next to a forest. Cuts wood faster than workers can by hand.</p>
+                        <p class="stats">HP 140 &middot; 3 workers</p>
+                    </div>
+                </li>
+                <li class="cmd" tabindex="0">
+                    <img src="images/b-warcollege.jpg" alt="The War College" width="700" height="700">
+                    <span class="cmd-name">War College</span>
+                    <div class="tooltip">
+                        <h3>War College</h3>
+                        <p class="cost"><span class="timber">50 timber</span></p>
+                        <p>Trains Footmen, Longbowmen, and Wardens, and researches military upgrades.</p>
+                        <p class="stats">HP 300 &middot; Armor 1</p>
+                    </div>
+                </li>
+                <li class="cmd" tabindex="0">
+                    <img src="images/b-arcanum.jpg" alt="The Arcanum" width="700" height="700">
+                    <span class="cmd-name">Arcanum</span>
+                    <div class="tooltip">
+                        <h3>Arcanum</h3>
+                        <p class="cost"><span class="timber">60 timber</span></p>
+                        <p>Where you research the next age.</p>
+                        <p class="stats">HP 200 &middot; Border 2</p>
+                    </div>
+                </li>
+                <li class="cmd" tabindex="0">
+                    <img src="images/b-magetower.jpg" alt="The Mage Tower" width="700" height="700">
+                    <span class="cmd-name">Mage Tower</span>
+                    <div class="tooltip">
+                        <h3>Mage Tower</h3>
+                        <p class="cost"><span class="food">40 food</span> <span class="timber">60 timber</span></p>
+                        <p>Unlocks in the Age of Runes. Trains Battlemages.</p>
+                        <p class="stats">HP 220 &middot; Age II</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Army: unit cards with stat bars -->
+        <section id="army" class="section band">
+            <div class="section-inner">
+                <h2>The army</h2>
+                <p class="lead">The unit models are still simple placeholders. The stats come straight from the game's data files.</p>
+                <div class="units">
+                    <article class="unit">
+                        <img src="images/u-acolyte.jpg" alt="Acolyte unit model" width="600" height="600">
+                        <h3>Acolyte</h3>
+                        <p class="role">Worker</p>
+                        <ul class="bars">
+                            <li style="--v: 29%"><span>HP</span><b>40</b></li>
+                            <li style="--v: 0%"><span>Attack</span><b>0</b></li>
+                            <li style="--v: 0%"><span>Range</span><b>&ndash;</b></li>
+                        </ul>
+                    </article>
+                    <article class="unit">
+                        <img src="images/u-footman.jpg" alt="Footman unit model" width="600" height="600">
+                        <h3>Footman</h3>
+                        <p class="role">Melee</p>
+                        <ul class="bars">
+                            <li style="--v: 50%"><span>HP</span><b>70</b></li>
+                            <li style="--v: 55%"><span>Attack</span><b>6</b></li>
+                            <li style="--v: 24%"><span>Range</span><b>1.2</b></li>
+                        </ul>
+                    </article>
+                    <article class="unit">
+                        <img src="images/u-longbowman.jpg" alt="Longbowman unit model" width="600" height="600">
+                        <h3>Longbowman</h3>
+                        <p class="role">Long range</p>
+                        <ul class="bars">
+                            <li style="--v: 32%"><span>HP</span><b>45</b></li>
+                            <li style="--v: 45%"><span>Attack</span><b>5</b></li>
+                            <li style="--v: 100%"><span>Range</span><b>5.0</b></li>
+                        </ul>
+                    </article>
+                    <article class="unit">
+                        <img src="images/u-battlemage.jpg" alt="Battlemage unit model" width="600" height="600">
+                        <h3>Battlemage</h3>
+                        <p class="role">Magic &middot; Age II</p>
+                        <ul class="bars">
+                            <li style="--v: 39%"><span>HP</span><b>55</b></li>
+                            <li style="--v: 100%"><span>Attack</span><b>11</b></li>
+                            <li style="--v: 84%"><span>Range</span><b>4.2</b></li>
+                        </ul>
+                    </article>
+                    <article class="unit">
+                        <img src="images/u-warden.jpg" alt="Warden unit model" width="600" height="600">
+                        <h3>Warden</h3>
+                        <p class="role">Tank &middot; Age III</p>
+                        <ul class="bars">
+                            <li style="--v: 100%"><span>HP</span><b>140</b></li>
+                            <li style="--v: 82%"><span>Attack</span><b>9</b></li>
+                            <li style="--v: 28%"><span>Range</span><b>1.4</b></li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Art pipeline -->
+        <section id="art" class="section">
+            <h2>From Blender to the battlefield</h2>
+            <p class="lead">What one building goes through before it shows up in a match.</p>
+            <div class="pipeline">
+                <figure>
+                    <img src="images/sanctum-closeup.jpg" alt="Close-up render of the Sanctum's arched wooden door, stone trim, blue banners, and ivy" width="1000" height="833">
+                    <figcaption><span>01</span> Modeled piece by piece in Blender</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/sanctum-unity.jpg" alt="The Sanctum rendered inside the Unity engine with in-game lighting" width="1000" height="1000">
+                    <figcaption><span>02</span> Lit in Unity with the game's moonlight</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/sanctum-rts.jpg" alt="The Sanctum seen small from far above, the way a player sees it" width="512" height="512">
+                    <figcaption><span>03</span> Still readable from the game camera</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Roadmap -->
+        <section id="roadmap" class="section band">
+            <div class="section-inner narrow">
+                <h2>Roadmap</h2>
+                <ul class="quests">
+                    <li class="done">Simulation that stays in sync on every computer</li>
+                    <li class="done">Gathering and building</li>
+                    <li class="done">3D view in Unity: selecting units and giving orders</li>
+                    <li class="done">Economy, training, and three ages</li>
+                    <li class="done">Territory borders and attrition</li>
+                    <li class="done">Combat and fog of war</li>
+                    <li class="done">Pathfinding for 1,000+ units</li>
+                    <li class="done">Online multiplayer</li>
+                    <li class="active">Steam matchmaking and saved replays</li>
+                    <li>More nations, wonders, and game modes</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="section narrow">
+            <h2>Questions people ask me</h2>
+            <details>
+                <summary>Do you have to be an expert to make games?</summary>
+                <p>No. Unity, Godot, and Blender are free and have tons of tutorials. Start with something tiny, like moving a square around the screen, and build up.</p>
+            </details>
+            <details>
+                <summary>Why an RTS instead of something easier?</summary>
+                <p>It's the genre I like most. It also has problems I find fun: hundreds of units, an economy, and online play that has to stay fair for both players.</p>
+            </details>
+            <details>
+                <summary>When can I play it?</summary>
+                <p>It's a learning project for now. The next big goal is a full one-versus-one match online over Steam.</p>
+            </details>
+        </section>
+
+        <!-- Contact form -->
+        <section id="contact" class="section band">
+            <div class="section-inner narrow">
+                <h2>Send me a message</h2>
+                <p class="lead">Ideas for a unit or building? Feedback? I read everything.</p>
+
+                <form class="feedback-form" action="#thanks" method="get">
+                    <div class="form-grid">
+                        <div class="form-row">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label for="favorite">Favorite building so far</label>
+                        <select id="favorite" name="favorite">
+                            <option value="sanctum">Sanctum</option>
+                            <option value="dwelling">Dwelling</option>
+                            <option value="farm">Farm</option>
+                            <option value="timberworks">Timberworks</option>
+                            <option value="warcollege">War College</option>
+                            <option value="arcanum">Arcanum</option>
+                            <option value="magetower">Mage Tower</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Unit ideas, feedback, questions..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send</button>
+                </form>
+
+                <div id="thanks" class="thanks">
+                    <h3>Got it, thanks!</h3>
+                    <p>Your message went through. Maybe your idea ends up in the game.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p><span class="brand-gem" aria-hidden="true"></span> RoN Remake &middot; made by Mason Foust &middot; 2026</p>
+        <a href="#top">Back to top &uarr;</a>
+    </footer>
+
+</body>
+</html>

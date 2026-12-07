@@ -1,0 +1,1211 @@
+/* =========================================================
+   RoN Remake devlog styles
+   Colors are pulled from the game itself:
+   - panel / edge / cyan come from the in-game HUD (HudOverlay.cs)
+   - jade is the glowing relic on top of the Sanctum
+   ========================================================= */
+
+:root {
+    --bg: #0a0d12;
+    --bg-band: #10151c;
+    --panel: rgba(15, 18, 23, 0.88);
+    --edge: rgba(255, 255, 255, 0.10);
+    --edge-strong: rgba(255, 255, 255, 0.22);
+    --text: #e7eaef;
+    --muted: #8d97a5;
+    --cyan: #66d9ff;
+    --jade: #38f28a;
+    --jade-dim: rgba(56, 242, 138, 0.14);
+    --food: #e8b04a;
+    --timber: #c08552;
+    --radius: 6px;
+    --max: 1120px;
+    --font-display: "Cinzel", Georgia, serif;
+    --font-body: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+/* ===== Reset and base ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 1.02rem;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--cyan);
+}
+
+h1, h2, h3 {
+    line-height: 1.15;
+}
+
+h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+}
+
+/* Small jade diamond in front of every section title */
+h2::before {
+    content: "";
+    display: inline-block;
+    width: 0.38em;
+    height: 0.38em;
+    margin-right: 0.45em;
+    vertical-align: 0.18em;
+    background-color: var(--jade);
+    transform: rotate(45deg);
+    box-shadow: 0 0 12px var(--jade);
+}
+
+.lead {
+    color: var(--muted);
+    max-width: 62ch;
+    margin-bottom: 32px;
+}
+
+code {
+    font-family: var(--font-mono);
+}
+
+/* ===== Top bar (like the game's resource bar) ===== */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 10px 4%;
+    background-color: var(--panel);
+    border-bottom: 1px solid var(--edge);
+    backdrop-filter: blur(8px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.brand-gem {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: var(--jade);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px var(--jade);
+}
+
+.topbar ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.topbar nav a {
+    display: block;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.topbar nav a:hover,
+.topbar nav a:focus-visible {
+    color: var(--text);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.topbar nav .nav-cta {
+    color: var(--bg);
+    background-color: var(--jade);
+    font-weight: 700;
+}
+
+.topbar nav .nav-cta:hover,
+.topbar nav .nav-cta:focus-visible {
+    color: var(--bg);
+    background-color: #6bffaa;
+}
+
+/* ===== Hero ===== */
+.hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 4% 40px;
+    background:
+        linear-gradient(180deg, rgba(10, 13, 18, 0.55) 0%, rgba(10, 13, 18, 0.35) 40%, var(--bg) 100%),
+        linear-gradient(90deg, rgba(10, 13, 18, 0.9) 0%, rgba(10, 13, 18, 0) 70%),
+        url("images/town-3.jpg") center / cover no-repeat;
+}
+
+.hero-inner {
+    max-width: var(--max);
+    width: 100%;
+    margin: 0 auto;
+}
+
+.tag {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--jade);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+.hero-lead {
+    max-width: 52ch;
+    font-size: 1.2rem;
+    margin-top: 18px;
+    color: #cfd5dd;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+/* HUD stats panel */
+.hud {
+    max-width: var(--max);
+    width: 100%;
+    margin: 56px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.hud div {
+    padding: 18px 22px;
+    border-right: 1px solid var(--edge);
+}
+
+.hud div:last-child {
+    border-right: none;
+}
+
+.hud dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+.hud dd {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--cyan);
+}
+
+/* ===== Buttons ===== */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--jade);
+    color: var(--bg);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(56, 242, 138, 0.35);
+}
+
+.btn-ghost {
+    color: var(--text);
+    border-color: var(--edge-strong);
+    background-color: rgba(10, 13, 18, 0.5);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateY(-2px);
+}
+
+/* ===== Section layout ===== */
+.section {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 96px 4%;
+    scroll-margin-top: 60px;
+}
+
+/* Full-width tinted band; inner content stays centered */
+.band {
+    max-width: none;
+    background-color: var(--bg-band);
+    border-top: 1px solid var(--edge);
+    border-bottom: 1px solid var(--edge);
+}
+
+.section-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+}
+
+.narrow {
+    max-width: 780px;
+}
+
+/* ===== About (split layout) ===== */
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.split-image img {
+    border-radius: var(--radius);
+    border: 1px solid var(--edge);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.split-image:hover img {
+    transform: translateY(-6px);
+    box-shadow: 0 0 60px rgba(56, 242, 138, 0.2);
+}
+
+.split-text p {
+    margin-bottom: 16px;
+    color: #c9cfd8;
+}
+
+.split-text h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    margin: 28px 0 12px;
+}
+
+.why-list {
+    list-style: none;
+}
+
+.why-list li {
+    padding: 10px 0 10px 22px;
+    border-bottom: 1px solid var(--edge);
+    position: relative;
+    color: #c9cfd8;
+}
+
+.why-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 19px;
+    width: 7px;
+    height: 7px;
+    background-color: var(--cyan);
+    transform: rotate(45deg);
+}
+
+.why-list strong {
+    color: var(--text);
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.tools span {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border: 1px solid var(--edge-strong);
+    border-radius: 999px;
+    color: var(--muted);
+}
+
+/* ===== Process "tech tree" ===== */
+.tree {
+    list-style: none;
+    counter-reset: node;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.tree li {
+    counter-increment: node;
+    position: relative;
+    background-color: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    padding: 26px 22px 22px;
+    transition: border-color 0.25s, transform 0.25s;
+}
+
+/* Node number, like a tech tier */
+.tree li::before {
+    content: counter(node, decimal-leading-zero);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+/* Connector line to the next node in the row */
+.tree li::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -29px;
+    width: 28px;
+    height: 1px;
+    background-color: var(--edge-strong);
+}
+
+.tree li:nth-child(3n)::after,
+.tree li:last-child::after {
+    display: none;
+}
+
+.tree li:hover {
+    border-color: var(--jade);
+    transform: translateY(-4px);
+}
+
+.tree h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.tree p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* ===== Devlog ===== */
+.log {
+    list-style: none;
+    position: relative;
+}
+
+/* Vertical rail */
+.log::before {
+    content: "";
+    position: absolute;
+    left: 140px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(var(--jade), var(--cyan), transparent);
+}
+
+.log li {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    padding-bottom: 34px;
+}
+
+.log-meta {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding-right: 24px;
+    text-align: right;
+}
+
+.log-meta time {
+    display: block;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.log-meta code {
+    color: var(--cyan);
+}
+
+.log-body {
+    position: relative;
+    padding-left: 32px;
+}
+
+/* Dot on the rail */
+.log-body::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 7px;
+    width: 9px;
+    height: 9px;
+    background-color: var(--bg);
+    border: 2px solid var(--jade);
+    transform: rotate(45deg);
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.log li:hover .log-body::before {
+    background-color: var(--jade);
+    box-shadow: 0 0 10px var(--jade);
+}
+
+.log-body h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.log-body p {
+    color: var(--muted);
+    max-width: 64ch;
+}
+
+/* Newest entry stands out */
+.log li:last-child .log-body h3 {
+    color: var(--jade);
+}
+
+/* ===== Town growth tabs (radio buttons + :checked, no JavaScript) ===== */
+.growth {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.growth input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.growth label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background-color: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.growth label span {
+    font-family: var(--font-display);
+    color: var(--cyan);
+}
+
+.growth label:hover {
+    color: var(--text);
+    border-color: var(--edge-strong);
+}
+
+.growth input:checked + label {
+    color: var(--text);
+    border-color: var(--jade);
+    background-color: var(--jade-dim);
+}
+
+.growth input:focus-visible + label {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+.growth-panels {
+    flex-basis: 100%;
+    margin-top: 8px;
+}
+
+.panel {
+    display: none;
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    animation: fade-in 0.5s ease;
+}
+
+.panel img {
+    width: 100%;
+}
+
+.panel figcaption {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    max-width: 480px;
+    padding: 14px 18px;
+    background-color: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.panel figcaption strong {
+    color: var(--text);
+}
+
+#stage1:checked ~ .growth-panels .panel-1,
+#stage2:checked ~ .growth-panels .panel-2,
+#stage3:checked ~ .growth-panels .panel-3 {
+    display: block;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: scale(0.985); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Buildings command card ===== */
+.command-card {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.cmd {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius);
+    border: 1px solid var(--edge);
+    background-color: var(--panel);
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.cmd img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+    filter: saturate(0.85) brightness(0.85);
+    transition: filter 0.25s;
+}
+
+.cmd-name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 8px 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+}
+
+.cmd:hover,
+.cmd:focus {
+    border-color: var(--jade);
+    transform: translateY(-3px);
+    z-index: 5;
+}
+
+.cmd:hover img,
+.cmd:focus img {
+    filter: saturate(1) brightness(1);
+}
+
+/* RTS-style tooltip that pops up below the tile */
+.tooltip {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    width: 240px;
+    padding: 14px 16px;
+    background-color: rgba(10, 13, 18, 0.97);
+    border: 1px solid var(--edge-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    font-size: 0.88rem;
+    color: var(--muted);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -6px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    pointer-events: none;
+}
+
+.cmd:first-child .tooltip { left: 0; transform: translate(0, -6px); }
+.cmd:last-child .tooltip { left: auto; right: 0; transform: translate(0, -6px); }
+
+.cmd:hover .tooltip,
+.cmd:focus .tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.cmd:first-child:hover .tooltip,
+.cmd:first-child:focus .tooltip,
+.cmd:last-child:hover .tooltip,
+.cmd:last-child:focus .tooltip {
+    transform: translate(0, 0);
+}
+
+.tooltip h3 {
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.tooltip p + p {
+    margin-top: 6px;
+}
+
+.tooltip .cost {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+
+.food { color: var(--food); }
+.timber { color: var(--timber); }
+
+.tooltip .stats {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--cyan);
+    padding-top: 6px;
+    border-top: 1px solid var(--edge);
+}
+
+/* ===== Army unit cards ===== */
+.units {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.unit {
+    background-color: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+}
+
+.unit:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+}
+
+.unit img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.unit:hover img {
+    transform: scale(1.06);
+}
+
+.unit h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    padding: 14px 16px 0;
+}
+
+.unit .role {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 0 16px;
+}
+
+.bars {
+    list-style: none;
+    padding: 12px 16px 16px;
+}
+
+/* Each bar's fill width comes from the --v custom property in the HTML */
+.bars li {
+    display: grid;
+    grid-template-columns: 52px 1fr 30px;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.bars li::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1;
+    height: 6px;
+    border-radius: 3px;
+    background:
+        linear-gradient(var(--cyan), var(--cyan)) 0 0 / var(--v) 100% no-repeat,
+        rgba(255, 255, 255, 0.12);
+}
+
+.bars b {
+    grid-column: 3;
+    text-align: right;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-weight: 400;
+}
+
+/* ===== Art pipeline ===== */
+.pipeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.pipeline figure {
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-color: var(--panel);
+}
+
+.pipeline img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.pipeline figure:hover img {
+    transform: scale(1.06);
+}
+
+.pipeline figcaption {
+    padding: 14px 16px;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+.pipeline figcaption span {
+    font-family: var(--font-mono);
+    color: var(--cyan);
+    margin-right: 8px;
+}
+
+/* ===== Roadmap (quest log) ===== */
+.quests {
+    list-style: none;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background-color: var(--panel);
+}
+
+.quests li {
+    position: relative;
+    padding: 14px 18px 14px 50px;
+    border-bottom: 1px solid var(--edge);
+    color: var(--muted);
+}
+
+.quests li:last-child {
+    border-bottom: none;
+}
+
+/* Empty checkbox */
+.quests li::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border: 1px solid var(--edge-strong);
+    border-radius: 3px;
+}
+
+.quests .done {
+    color: var(--text);
+}
+
+.quests .done::before {
+    content: "\2713";
+    border-color: var(--jade);
+    background-color: var(--jade);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+}
+
+.quests .active {
+    color: var(--cyan);
+}
+
+.quests .active::before {
+    border-color: var(--cyan);
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+.quests .active::after {
+    content: "in progress";
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    margin-left: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--cyan);
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(102, 217, 255, 0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(102, 217, 255, 0); }
+}
+
+/* ===== FAQ ===== */
+details {
+    border-bottom: 1px solid var(--edge);
+}
+
+summary {
+    position: relative;
+    padding: 20px 40px 20px 0;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "+";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    color: var(--jade);
+    transition: transform 0.2s;
+}
+
+details[open] summary::after {
+    transform: translateY(-50%) rotate(45deg);
+}
+
+summary:hover {
+    color: var(--jade);
+}
+
+details p {
+    padding-bottom: 20px;
+    color: var(--muted);
+}
+
+/* ===== Contact form ===== */
+.feedback-form {
+    background-color: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-row label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+    font: inherit;
+    padding: 11px 13px;
+    border-radius: var(--radius);
+    border: 1px solid var(--edge-strong);
+    background-color: var(--bg);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(102, 217, 255, 0.2);
+}
+
+/* Green once a required field is filled in correctly */
+.form-row input:not(:placeholder-shown):valid,
+.form-row textarea:not(:placeholder-shown):valid {
+    border-color: var(--jade);
+}
+
+/* Red if the email is typed but not valid */
+.form-row input:not(:placeholder-shown):invalid {
+    border-color: #ff6b6b;
+}
+
+/* Thank-you message, shown only after the form is submitted */
+.thanks {
+    display: none;
+    margin-top: 20px;
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--jade);
+    background-color: var(--jade-dim);
+}
+
+.thanks:target {
+    display: block;
+}
+
+.thanks h3 {
+    color: var(--jade);
+    margin-bottom: 4px;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 28px 4%;
+    border-top: 1px solid var(--edge);
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.site-footer p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-footer .brand-gem {
+    width: 8px;
+    height: 8px;
+}
+
+.site-footer a {
+    text-decoration: none;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 960px) {
+    .split {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .split-image {
+        max-width: 480px;
+    }
+
+    .tree {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tree li::after {
+        display: none;
+    }
+
+    .command-card {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .units {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Tooltips sit inside the tile on smaller screens so they never run off the edge */
+    .tooltip,
+    .cmd:first-child .tooltip,
+    .cmd:last-child .tooltip {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        transform: none;
+        padding: 10px;
+        font-size: 0.75rem;
+    }
+
+    .cmd:hover .tooltip,
+    .cmd:focus .tooltip,
+    .cmd:first-child:hover .tooltip,
+    .cmd:first-child:focus .tooltip,
+    .cmd:last-child:hover .tooltip,
+    .cmd:last-child:focus .tooltip {
+        transform: none;
+    }
+
+    .tooltip p:not(.cost) {
+        display: none;
+    }
+}
+
+/* ===== Phone ===== */
+@media (max-width: 640px) {
+    .section {
+        padding: 64px 16px;
+    }
+
+    .topbar {
+        position: static;
+        padding: 10px 16px;
+    }
+
+    .hero {
+        padding: 100px 16px 32px;
+        min-height: 80vh;
+    }
+
+    .hud {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hud div:nth-child(2) {
+        border-right: none;
+    }
+
+    .hud div:nth-child(-n+2) {
+        border-bottom: 1px solid var(--edge);
+    }
+
+    .tree,
+    .pipeline,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .command-card {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .units {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .log::before {
+        left: 0;
+    }
+
+    .log li {
+        grid-template-columns: 1fr;
+        padding-left: 24px;
+    }
+
+    .log-meta {
+        text-align: left;
+        padding-right: 0;
+        display: flex;
+        gap: 12px;
+    }
+
+    .log-body {
+        padding-left: 0;
+    }
+
+    .log-body::before {
+        left: -29px;
+        top: -18px;
+    }
+
+    .panel figcaption {
+        position: static;
+        max-width: none;
+        border: none;
+        border-radius: 0;
+    }
+}

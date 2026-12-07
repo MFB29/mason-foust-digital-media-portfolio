@@ -1,0 +1,7 @@
+Mason Foust - Hands-On Lab 7.0 Explanation
+
+My webpage is a devlog for my hobby, game development. It features my current project, a real-time strategy game inspired by Rise of Nations. I chose it because I love strategy games and building one mixes coding, 3D art, and design. Every image is a render of my own game models, and the colors come from the game's HUD so the site feels like part of the game.
+
+I used semantic HTML5 tags like header, nav, main, section, article, figure, figcaption, time, dl, and footer, plus ordered lists for the process and devlog and details/summary for the FAQ. The CSS uses custom properties, Grid, Flexbox, Google Fonts, CSS counters, keyframe animations, and media queries for tablets and phones.
+
+The main interactive element is "Watch a town grow," a three-stage switcher built only with radio buttons and the :checked selector. The buildings section works like an RTS command card, where hovering or tapping a building shows a game-style tooltip with its cost and stats. The form validates input and shows a thank-you message.
